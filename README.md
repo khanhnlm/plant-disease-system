@@ -1,42 +1,42 @@
 # Plant Disease System V2 🌱
 
-Dự án Hệ thống Theo dõi và Phân tích Tình trạng Cây trồng IoT (Internet of Things) sử dụng ESP32, kết hợp khả năng giám sát môi trường, phân tích AI và điều khiển tưới tiêu tự động.
+An Internet of Things (IoT) Plant Monitoring and Condition Analysis System utilizing the ESP32. This system combines environmental monitoring, AI-powered analysis, and automated irrigation control.
 
-## 🌟 Các Tính Năng Nổi Bật
+## 🌟 Key Features
 
-- **Giám sát Môi trường theo Thời gian thực:** Đọc dữ liệu nhiệt độ, độ ẩm không khí (cảm biến DHT11) và độ ẩm đất liên tục.
-- **Phân tích Bằng AI (Gemini):** Tích hợp Google Gemini AI để lấy dự báo thời tiết và đưa ra lời khuyên hoặc phân tích tình trạng cây trồng.
-- **Lưu trữ Dữ liệu Đám mây:** Tự động đồng bộ và ghi lại dữ liệu cảm biến (Nhiệt độ, Độ ẩm, Độ ẩm đất) lên **Google Sheets** thông qua Google Apps Script.
-- **Hệ thống Cảnh báo & Điều khiển qua Telegram:** Tích hợp Telegram Bot để gửi báo cáo hàng ngày, gửi cảnh báo khi phát hiện bất thường và cho phép người dùng kiểm tra trạng thái từ xa.
-- **Tưới tiêu Tự động:** Tích hợp module Máy Bơm Nước (Water Pump) dựa trên ngưỡng độ ẩm đất.
-- **Web Dashboard Nội bộ:** Cung cấp giao diện web trực quan cục bộ (Web Server) để theo dõi các thông số môi trường trực tiếp từ trình duyệt.
-- **Hỗ trợ Đa Nền Tảng (ESP32 / ESP32-CAM):** Mã nguồn hỗ trợ cả 2 môi trường biên dịch cho board mạch ESP32 tiêu chuẩn và ESP32-CAM (nếu có các tác vụ phân tích hình ảnh cây trồng).
+- **Real-time Environmental Monitoring:** Continuously reads temperature, air humidity (DHT11 sensor), and soil moisture data.
+- **AI-Powered Analysis (Gemini):** Integrates Google Gemini AI to fetch weather forecasts and provide actionable advice or plant condition analysis.
+- **Cloud Data Storage:** Automatically synchronizes and logs sensor data (Temperature, Humidity, Soil Moisture) to **Google Sheets** via Google Apps Script.
+- **Telegram Alert & Control System:** Incorporates a Telegram Bot to send daily reports, alert users of abnormal conditions, and allow remote status checks.
+- **Automated Irrigation:** Integrates a Water Pump module triggered by configurable soil moisture thresholds.
+- **Local Web Dashboard:** Provides an intuitive local web interface (Web Server) to monitor environmental parameters directly from a browser.
+- **Cross-Platform Support (ESP32 / ESP32-CAM):** The source code supports compilation for both standard ESP32 development boards and the ESP32-CAM (for potential plant image analysis tasks).
 
-## 💻 Cấu Trúc Phần Cứng (Hardware)
+## 💻 Hardware Architecture
 
-- **Vi điều khiển chính:** ESP32 DOIT DevKit V1 / ESP32-CAM.
-- **Cảm biến Môi trường:** DHT11 (Temperature & Humidity Sensor).
-- **Cảm biến Độ ẩm Đất:** Soil Moisture Sensor (Analog).
-- **Cơ cấu Chấp hành:** Relay Module + Máy bơm nước 5V/12V.
+- **Main Microcontroller:** ESP32 DOIT DevKit V1 / ESP32-CAM.
+- **Environmental Sensor:** DHT11 (Temperature & Humidity Sensor).
+- **Soil Moisture Sensor:** Analog Soil Moisture Sensor.
+- **Actuator:** Relay Module + 5V/12V Water Pump.
 
-## 🛠 Nền Tảng & Thư Viện (Technologies)
+## 🛠 Technologies & Libraries
 
-Dự án được xây dựng trên nền tảng **PlatformIO** (Framework Arduino) với các thư viện chính:
-- `ArduinoJson`: Xử lý dữ liệu JSON (Giao tiếp với API, AI, Sheets).
-- `UniversalTelegramBot`: Tương tác với Telegram API.
-- `DHT sensor library`: Đọc dữ liệu DHT11.
-- `TFT_eSPI` & `TJpg_Decoder`: (Dành riêng cho ESP32-CAM xử lý hình ảnh).
+The project is built on the **PlatformIO** ecosystem (Arduino Framework) utilizing the following primary libraries:
+- `ArduinoJson`: Handles JSON data processing (for API, AI, and Sheets communication).
+- `UniversalTelegramBot`: Interacts with the Telegram API.
+- `DHT sensor library`: Reads data from the DHT11 sensor.
+- `TFT_eSPI` & `TJpg_Decoder`: (Specifically for ESP32-CAM image processing).
 
-## 🚀 Hướng Dẫn Cài Đặt
+## 🚀 Installation Guide
 
-1. **Chuẩn bị phần mềm**: Cài đặt [VS Code](https://code.visualstudio.com/) và tiện ích mở rộng [PlatformIO IDE](https://platformio.org/).
-2. **Cấu hình**: Cập nhật thông tin cấu hình vào file `include/config.h` (hoặc thông qua WiFi Manager / tệp `.env` nếu có cấu hình ẩn):
-   - `WIFI_SSID` và `WIFI_PASSWORD`
-   - `TELEGRAM_BOT_TOKEN` và `CHAT_ID`
-   - Khóa API của Google Gemini
-   - Google Script Web App URL (Để lưu dữ liệu Google Sheets)
-3. **Mã Google Apps Script**: Tệp `Google_Script.js` đính kèm trong thư mục gốc là đoạn mã Apps Script cần được triển khai trên Google Drive của bạn (Deploy as Web App) để xử lý việc ghi dữ liệu vào Google Sheets.
-4. **Biên dịch và Nạp (Upload)**: Cắm mạch ESP32 vào máy tính và nhấn nút `Upload` trên thanh công cụ của PlatformIO.
+1. **Software Prerequisites**: Install [VS Code](https://code.visualstudio.com/) and the [PlatformIO IDE](https://platformio.org/) extension.
+2. **Configuration**: Update the configuration parameters in `include/config.h` (or via WiFi Manager / `.env` file if using hidden configs):
+   - `WIFI_SSID` and `WIFI_PASSWORD`
+   - `TELEGRAM_BOT_TOKEN` and `CHAT_ID`
+   - Google Gemini API Key
+   - Google Script Web App URL (for logging data to Google Sheets)
+3. **Google Apps Script Code**: The `Google_Script.js` file located in the root directory contains the Apps Script code. You need to deploy this script on your Google Drive (Deploy as Web App) to handle writing data to Google Sheets.
+4. **Compile and Upload**: Connect the ESP32 board to your computer and click the `Upload` button on the PlatformIO toolbar.
 
 ---
-*Phát triển bởi khanhnlm.*
+*Developed by khanhnlm.*
